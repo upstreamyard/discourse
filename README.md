@@ -2,7 +2,9 @@
 
 # Discourse container image
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running Discourse in production? Email an engineer](https://img.shields.io/badge/Running_Discourse_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Discourse%20image%3A%20&body=What%20we%20run%20Discourse%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this image?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Discourse%20image%3A%20)**
 
 Multi-arch (`amd64`, `arm64`), signed container images for [Discourse](https://github.com/discourse/discourse), the open-source community forum, built to run like any other app container: one process per container, configured by environment variables, with external PostgreSQL and Redis. Made for Kubernetes and Docker Compose.
 
@@ -132,6 +134,8 @@ Running it yourself:
 
 Stopping is graceful: on `SIGTERM` the web server finishes requests in flight before it exits. The container runs as non-root UID `10001` and is compatible with `runAsNonRoot: true`; it needs a writable root filesystem.
 
+> **Not sure about your values or manifests?** [Tell us about your setup](mailto:contact@upstreamyard.com?subject=Discourse%20on%20Kubernetes%3A%20) and we'll share what we found while testing.
+
 ## Verifying images
 
 Images are signed keylessly with [cosign](https://github.com/sigstore/cosign) and include an SBOM and SLSA provenance:
@@ -153,5 +157,19 @@ docker buildx imagetools inspect upstreamyard/discourse:latest --format '{{ json
 - **Differences from Discourse's own image:** one process per container instead of nginx, the app server and Sidekiq under runit; no launcher or rebuild step; runs as non-root; Sidekiq can run separately; graceful shutdown on `SIGTERM`; `tini` as PID 1 and a built-in `HEALTHCHECK`.
 
 ## Support
+
+### Talk to the people who build this image
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Discourse%20image%3A%20&body=What%20we%20run%20Discourse%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this image read and answer it.
+
+You can write to us about:
+
+- **setup:** configuration, connecting Discourse to your other services, Kubernetes manifests;
+- **problems:** a failing upgrade, a container that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the image.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
 
 Issues with the image: [open an issue here](https://github.com/upstreamyard/discourse/issues). Questions about using Discourse: [meta.discourse.org](https://meta.discourse.org).
